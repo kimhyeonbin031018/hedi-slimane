@@ -1,0 +1,365 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 부드러운 스크롤 (ai에게 물어봄) */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Helvetica Neue", sans-serif;
+  line-height: 1.7;
+}
+
+/* 접속 시 영상 팝업 (Ai사용) */
+.video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.3s ease;
+}
+
+.video-modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  background-color: #000000;
+  border: 1px solid #333333;
+}
+
+.modal-content video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.close-btn {
+  position: absolute;
+  top: -36px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #aaaaaa;
+}
+
+/* 상단바 */
+.top-bar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  z-index: 100;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.logo-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #999999;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+/* /* BGM 버튼 (ai 사용) */
+.bgm-btn {
+  background: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #444444;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bgm-btn:hover {
+  background: #333333;
+}
+
+.bgm-btn.playing {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* 공통섹션 크기 옵션 */
+.box-gray,
+.box-black {
+  width: 100%;
+  max-width: 1512px;
+  height: 701px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 40px;
+  overflow: hidden;
+  scroll-margin-top: 48px;
+}
+
+.box-gray {
+  background-color: #e5e5e5;
+  color: #111111;
+}
+
+.box-black {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* 내용물 과대포장 가운데로 정렬하라ㅋ */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+/* 이미지 텍스트 가로배치입니다!!! */
+.flex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* 박스 고정 인물 사진 옵션 */
+.intro-box {
+  justify-content: flex-end;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.intro-box .flex-row {
+  align-items: flex-end;
+}
+
+.intro-box .text-area {
+  flex: 1;
+  padding-bottom: 140px;
+}
+
+.intro-box h1 {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+}
+
+.intro-box p {
+  font-size: 16px;
+  color: #222222;
+}
+
+.intro-box .img-area img {
+  width: 450px;
+  height: auto;
+  display: block;
+}
+
+/* 브랜드 타이틀 박스 배치 */
+.center-box {
+  align-items: center;
+  text-align: center;
+}
+
+.sub-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  margin-bottom: 36px;
+  color: #e5e5e5;
+}
+
+.brand-logo-img {
+  height: 130px;
+  width: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+.year {
+  margin-top: 40px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: #bbbbbb;
+}
+
+/* 아카이브 피스 문구 */
+.item-box {
+  position: relative;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.item-box .flex-row {
+  align-items: center;
+}
+
+.item-img img {
+  width: 340px;
+  height: auto;
+  display: block;
+}
+
+.item-desc {
+  flex: 1;
+}
+
+.item-desc h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.item-desc p {
+  font-size: 18px;
+  color: #333333;
+  line-height: 1.8;
+}
+
+
+.small-logo {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.small-logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+/* 로고 크기 개별조절 */
+.small-logo img.logo-dior {
+  height: 42px;
+}
+
+.small-logo img.logo-slp {
+  height: 80px;
+}
+
+.small-logo img.logo-celine {
+  height: 50px;
+}
+
+/* 에디보이 타이틀 (ai사용) */
+.hedi-boy-title {
+  font-size: 84px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.footer-desc {
+  max-width: 760px;
+  margin: 36px auto 0;
+  font-size: 16px;
+  color: #cccccc;
+  line-height: 1.9;
+}
+
+/* 콜라주 개별 배치 */
+.collage-box {
+  width: 100%;
+  max-width: 1512px;
+  margin: 0 auto;
+  padding: 100px 60px;
+  background-color: #000000;
+}
+
+.collage-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.c-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.c1 { grid-column: 1 / 5; }
+.c2 { grid-column: 5 / 9; margin-top: 80px; }
+.c3 { grid-column: 9 / 13; margin-top: -40px; }
+
+.c4 { grid-column: 2 / 6; margin-top: 40px; }
+.c5 { grid-column: 7 / 12; margin-top: -20px; }
+
+.c6 { grid-column: 1 / 7; margin-top: 40px; }
+.c7 { grid-column: 7 / 13; margin-top: 100px; }
+
+.c2, .c5, .c7 {
+  transition-delay: 0.2s;
+}
+.c3 {
+  transition-delay: 0.4s;
+}
+
+/* 이미지 천천히 나오기 (ai 사용)) */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
